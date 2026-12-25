@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "groups": 2,
+    "records": 2,
+    "labeled": 2,
+    "flagged_groups": 0
+  },
+  "details": {
+    "groups": [
+      {
+        "group": "rural",
+        "total": 1,
+        "labeled": 1,
+        "coverage": 1.0,
+        "flags": []
+      },
+      {
+        "group": "urban",
+        "total": 1,
+        "labeled": 1,
+        "coverage": 1.0,
+        "flags": []
+      }
+    ]
+  }
+}

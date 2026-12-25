@@ -1,0 +1,22 @@
+{
+  "expected_groups": [
+    "urban",
+    "rural",
+    "coast"
+  ],
+  "records": [
+    {
+      "group": "urban",
+      "labeled": true
+    },
+    {
+      "group": "urban",
+      "labeled": false
+    },
+    {
+      "group": "rural",
+      "labeled": true
+    }
+  ],
+  "min_coverage": 0.8
+}

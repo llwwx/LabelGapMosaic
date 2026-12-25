@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "groups": 3,
+    "records": 3,
+    "labeled": 2,
+    "flagged_groups": 2
+  },
+  "details": {
+    "groups": [
+      {
+        "group": "coast",
+        "total": 0,
+        "labeled": 0,
+        "coverage": null,
+        "flags": [
+          "absent"
+        ]
+      },
+      {
+        "group": "rural",
+        "total": 1,
+        "labeled": 1,
+        "coverage": 1.0,
+        "flags": []
+      },
+      {
+        "group": "urban",
+        "total": 2,
+        "labeled": 1,
+        "coverage": 0.5,
+        "flags": [
+          "underlabelled"
+        ]
+      }
+    ]
+  }
+}
