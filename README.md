@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="LabelGapMosaic · Find underlabelled groups and missing feature-label combinations." width="100%">
+<img src="assets/banner.svg" alt="LabelGapMosaic · Four records, one existing label and a budget for one more" width="100%">
 
-**Find underlabelled groups and missing feature-label combinations.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Plan which groups can reach a label coverage target on a fixed budget and separate groups that still need data collection.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/LabelGapMosaic/actions/workflows/ci.yml)
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+If only one annotation slot remains, where can it bring a group up to target? Start with the smallest reachable gaps and keep absent groups on a separate collection list.
 
 ## One minute · Which group can one new label repair?
 
@@ -33,13 +33,17 @@ python labelgapmosaic.py examples/label_budget.json --json
 
 A nonnegative integer budget counts labels on existing records. Each costs one unit. Fund complete groups in ascending cost order, breaking ties by name. This maximizes the number of newly compliant expected groups. Absent groups need new records. Unexpected groups receive no budget. The original coverage decision describes the current data, even if all proposed repairs are affordable.
 
+<img src="assets/demo.svg" alt="label_budget.json · LabelGapMosaic terminal output and exit 1" width="100%">
+
 ## Why LabelGapMosaic?
 
 - A whole group goes missing.
 - A row remains unlabeled.
 - A global average hides uneven coverage.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · flagged_groups" width="100%">
+<img src="assets/concept.svg" alt="Four records, one existing label and a budget for one more" width="100%">
+
+One new label takes **plain** from 1/2 to 2/2. The valley still needs two. The coast has no records and no coverage fraction, so its next step is data collection.
 
 ## Quick start
 
@@ -56,8 +60,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 labelgapmosaic examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="LabelGapMosaic terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -144,6 +146,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 The counts describe declared label availability. They cannot establish annotation quality or show that a result generalizes beyond the supplied groups.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

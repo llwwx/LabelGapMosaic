@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="LabelGapMosaic · 按组定位标注缺口和样本完全缺失" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="LabelGapMosaic · 四条记录已有一条标注，预算还能标一条" width="100%">
 
-**按组定位标注缺口和样本完全缺失**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+**在固定预算内规划哪些组可达到标注覆盖目标，并单列仍需采样的分组。**
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/LabelGapMosaic/actions/workflows/ci.yml)
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+只剩一个标注名额时，给哪组才能使它达标？可先看能补齐的最小缺口，再将没有样本的组列入单独的采样清单。
 
 ## 一分钟上手 · 新增一个标注能补齐哪个组
 
@@ -33,13 +33,17 @@ python labelgapmosaic.py examples/label_budget.json --json
 
 非负整数预算用于标注已有记录，每条消耗一个单位。按补齐成本从低到高分配，同成本按组名排序，使新增达标的预期组数最多。完全缺样的组需要采集新记录，预期外的组不分配预算。即使预算足以补齐全部缺口，原覆盖率判定仍反映当前数据。
 
+<img src="assets/demo.zh-CN.svg" alt="label_budget.json 的终端结果及退出码 1" width="100%">
+
 ## 为什么用 LabelGapMosaic
 
 - 整个分组消失。
 - 部分记录仍未标注。
 - 总平均值掩盖分组覆盖差异。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · flagged_groups" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="四条记录已有一条标注，预算还能标一条" width="100%">
+
+再标一条即可让 **plain** 从 1/2 提升到 2/2。valley 仍需两条标注，coast 没有记录，覆盖率未定义，需要先采样。
 
 ## 快速开始
 
@@ -56,8 +60,6 @@ labelgapmosaic examples/clean.json --json
 ```bash
 labelgapmosaic examples/flagged.json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="LabelGapMosaic 两组示例的终端输出及退出码 0 和 1" width="100%">
 
 ## 工作原理
 
@@ -144,6 +146,8 @@ labelgapmosaic [-h] [--version] [--json] input
 计数只表示记录中声明的标注可用性，无法证明标注质量，也不能据此将结论推广到所给分组之外。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 
