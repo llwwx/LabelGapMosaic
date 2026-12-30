@@ -61,7 +61,7 @@ labelgapmosaic examples/flagged.json
 
 ## How it works
 
-Aggregate label coverage by explicit strata with expected groups and minimum coverage. Unlike a global missing-value check, it exposes structurally absent groups.
+For each observed group, divide the number of labeled records by the total records in that group. An expected group with no records has `null` coverage and gets the `absent` flag. This differs from a group with records but no labels, whose coverage is zero.
 
 ## Integration
 
@@ -104,7 +104,7 @@ labelgapmosaic examples/clean.json --json > report.json
 
 ## Input and output
 
-records: group string, labeled boolean; expected_groups list; min_coverage [0,1].
+List unique nonempty strings in `expected_groups`. Each `records` entry needs a nonempty string `group` and boolean `labeled`. Set `min_coverage` in [0, 1] (default 1). Missing groups, unexpected groups and coverage below the threshold each fail the check.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
@@ -141,7 +141,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Counts declared annotation availability, not adequacy of label quality or statistical generalization.
+The counts describe declared label availability. They cannot establish annotation quality or show that a result generalizes beyond the supplied groups.
 
 ## Development
 

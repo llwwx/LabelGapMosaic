@@ -61,7 +61,7 @@ labelgapmosaic examples/flagged.json
 
 ## 工作原理
 
-expected_groups 声明应有分组。records 记录 group 和布尔值 labeled。按组核对标注比例是否达到 [0,1] 内的 min_coverage，并单列无记录的分组。
+逐组用已标注记录数除以组内记录总数。预期分组完全没有记录时，覆盖率为 `null`，并标记为 `absent`。有记录但全部未标注的分组覆盖率则为零。
 
 ## 集成示例
 
@@ -104,7 +104,7 @@ labelgapmosaic examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`expected_groups` 列出互不重复的非空字符串。`records` 每项包含非空字符串 `group` 和布尔值 `labeled`。`min_coverage` 位于 [0, 1]，默认为 1。预期分组缺失、出现未声明分组或覆盖率低于阈值都会导致检查失败。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -141,7 +141,7 @@ labelgapmosaic [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-标注存在不代表标注正确。
+计数只表示记录中声明的标注可用性，无法证明标注质量，也不能据此将结论推广到所给分组之外。
 
 ## 开发验证
 
