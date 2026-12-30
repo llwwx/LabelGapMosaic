@@ -12,6 +12,27 @@
 
 </div>
 
+## One minute · Which group can one new label repair?
+
+One label is available. At `min_coverage: 1`, the plain needs one label, the valley needs two and the coast has no records. Set `label_budget: 1` to plan the next batch.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python labelgapmosaic.py examples/label_budget.json --json
+```
+
+[Input](examples/label_budget.json) · [Full report](examples/label_budget.report.json) · Exit `1` · `details.label_plan.proposals`
+
+```json
+[
+  {"group": "plain", "labels_needed": 1, "funded": true},
+  {"group": "valley", "labels_needed": 2, "funded": false}
+]
+```
+
+A nonnegative integer budget counts labels on existing records. Each costs one unit. Fund complete groups in ascending cost order, breaking ties by name. This maximizes the number of newly compliant expected groups. Absent groups need new records. Unexpected groups receive no budget. The original coverage decision describes the current data, even if all proposed repairs are affordable.
+
 ## Why LabelGapMosaic?
 
 - A whole group goes missing.

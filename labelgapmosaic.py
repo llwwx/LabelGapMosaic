@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Find underlabelled groups and missing feature-label combinations."""
 
 from __future__ import annotations
 
@@ -51,6 +51,37 @@ PROJECT = "LabelGapMosaic"
 TAGLINE = "Find underlabelled groups and missing feature-label combinations."
 
 
+def _needed(total, labeled, floor):
+    """Match the exact coverage comparison, including thresholds like 0.14."""
+    low, high = labeled, total
+    while low < high:
+        mid = (low + high) // 2
+        if mid / total >= floor:
+            high = mid
+        else:
+            low = mid + 1
+    return low - labeled
+
+
+def _label_plan(groups, floor, budget):
+    """Fund the lowest-cost complete repairs first to maximize restored groups."""
+    remaining = integer(budget, 0, 10**12)
+    costs = []
+    absent = []
+    for row in groups:
+        if "absent" in row["flags"]:
+            absent.append(row["group"])
+        elif row["flags"] == ["underlabelled"]:
+            costs.append((_needed(row["total"], row["labeled"], floor), row["group"]))
+    proposals = []
+    for cost, name in sorted(costs):
+        funded = cost <= remaining
+        if funded:
+            remaining -= cost
+        proposals.append({"group": name, "labels_needed": cost, "funded": funded})
+    return {"proposals": proposals, "absent": absent, "unspent": remaining}
+
+
 def analyze(data, base_dir):
     exp = data["expected_groups"]
     mincov = num(data.get("min_coverage", 1))
@@ -61,6 +92,7 @@ def analyze(data, base_dir):
         or not 0 <= mincov <= 1
     ):
         raise ValueError("invalid groups or coverage floor")
+    exp = set(exp)
     counts = {g: [0, 0] for g in exp}
     for r in rows(data, "records"):
         g = r["group"]
@@ -84,7 +116,7 @@ def analyze(data, base_dir):
         if flags:
             bad.append(g)
         groups.append({"group": g, "total": n, "labeled": k, "coverage": c, "flags": flags})
-    return report(
+    result = report(
         not bad,
         {
             "groups": len(groups),
@@ -94,6 +126,12 @@ def analyze(data, base_dir):
         },
         {"groups": groups},
     )
+
+    if "label_budget" in data:
+        plan = _label_plan(groups, mincov, data["label_budget"])
+        result["details"]["label_plan"] = plan
+        result["summary"]["funded_groups"] = sum(item["funded"] for item in plan["proposals"])
+    return result
 
 
 def main(argv=None):
@@ -112,7 +150,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "groups": 3,
+    "records": 4,
+    "labeled": 1,
+    "flagged_groups": 3,
+    "funded_groups": 1
+  },
+  "details": {
+    "groups": [
+      {
+        "group": "coast",
+        "total": 0,
+        "labeled": 0,
+        "coverage": null,
+        "flags": [
+          "absent"
+        ]
+      },
+      {
+        "group": "plain",
+        "total": 2,
+        "labeled": 1,
+        "coverage": 0.5,
+        "flags": [
+          "underlabelled"
+        ]
+      },
+      {
+        "group": "valley",
+        "total": 2,
+        "labeled": 0,
+        "coverage": 0.0,
+        "flags": [
+          "underlabelled"
+        ]
+      }
+    ],
+    "label_plan": {
+      "proposals": [
+        {
+          "group": "plain",
+          "labels_needed": 1,
+          "funded": true
+        },
+        {
+          "group": "valley",
+          "labels_needed": 2,
+          "funded": false
+        }
+      ],
+      "absent": [
+        "coast"
+      ],
+      "unspent": 0
+    }
+  }
+}

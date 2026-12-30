@@ -12,6 +12,27 @@
 
 </div>
 
+## 一分钟上手 · 新增一个标注能补齐哪个组
+
+可用预算只有一个标注。要求 `min_coverage: 1` 时，平原还差一个，山谷差两个，沿海完全缺样。设置 `label_budget: 1` 即可安排下一批。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python labelgapmosaic.py examples/label_budget.json --json
+```
+
+[完整输入](examples/label_budget.json) · [完整报告](examples/label_budget.report.json) · 退出码 `1` · `details.label_plan.proposals`
+
+```json
+[
+  {"group": "plain", "labels_needed": 1, "funded": true},
+  {"group": "valley", "labels_needed": 2, "funded": false}
+]
+```
+
+非负整数预算用于标注已有记录，每条消耗一个单位。按补齐成本从低到高分配，同成本按组名排序，使新增达标的预期组数最多。完全缺样的组需要采集新记录，预期外的组不分配预算。即使预算足以补齐全部缺口，原覆盖率判定仍反映当前数据。
+
 ## 为什么用 LabelGapMosaic
 
 - 整个分组消失。
